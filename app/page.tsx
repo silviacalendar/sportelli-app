@@ -177,9 +177,13 @@ function generateSlots(
         '12:45 - 13:30',
       ];
 
+    
     case 'Prà': {
       const dataInizioNuovoOrario =
         new Date(2026, 10, 4);
+
+      const dataInizioOrarioDicembre =
+        new Date(2026, 11, 23);
 
       if (dataSelezionata) {
         const dataConfronto =
@@ -187,6 +191,7 @@ function generateSlots(
 
         dataConfronto.setHours(0, 0, 0, 0);
 
+        // Orari precedenti al 4 novembre 2026
         if (
           dataConfronto <
           dataInizioNuovoOrario
@@ -199,16 +204,32 @@ function generateSlots(
             '12:00 - 12:45',
           ];
         }
+
+        // Orari validi dal 4 novembre al 22 dicembre 2026
+        if (
+          dataConfronto <
+          dataInizioOrarioDicembre
+        ) {
+          return [
+            '13:00 - 13:45',
+            '13:45 - 14:30',
+            '14:30 - 15:15',
+            '15:15 - 16:00',
+            '16:00 - 16:45',
+          ];
+        }
       }
 
+      // Nuovi orari dal 23 dicembre 2026
       return [
-        '13:00 - 13:45',
-        '13:45 - 14:30',
-        '14:30 - 15:15',
-        '15:15 - 16:00',
-        '16:00 - 16:45',
+        '13:00 - 13:40',
+        '13:40 - 14:10',
+        '14:10 - 14:40',
+        '15:00 - 15:45',
+        '15:45 - 16:30',
       ];
     }
+
 
     case 'Prè':
       return [
